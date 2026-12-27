@@ -1,0 +1,32 @@
+[package]
+name = "forest-cli"
+default-run = "forest"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.86"
+description = "A Rust library and CLI for managing Git repositories and worktrees with Nix"
+license = "MIT"
+repository = "https://github.com/Jacka10086/Forest"
+
+[lib]
+name = "forest"
+path = "src/lib.rs"
+
+[[bin]]
+name = "forest"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = "4.5"
+clap_complete = "4.5"
+glob = "0.3"
+indexmap = { version = "2", features = ["serde"] }
+regex = "1"
+rustix = { version = "1", features = ["fs"] }
+semver = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "raw_value"] }
+tempfile = "3"
+toml_edit = "0.22.27"
+tokio = { version = "1", features = ["macros", "rt", "process", "io-util"] }
